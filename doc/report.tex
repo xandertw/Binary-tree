@@ -1,0 +1,96 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel} 
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex}
+
+\title{Integer List and Binary Search Tree -- Project Report}
+\author{Alexander Wilhelm}
+\date{}
+
+\begin{document}
+\maketitle
+\selectlanguage{english}
+
+\section{Introduction}
+
+The project goal was to manually implement fundamental data structures (array-based list, Binary Search Tree) and algorithms (Selection Sort, Linear Search) in Python. The key constraint was avoiding built-in functions for sorting, dynamic resizing, or complex structures. The assignment demonstrated basic data management skills.
+
+\section{Array-Based List}
+
+The \textbf{\texttt{IntegerList}} class simulates a fixed-size array (max 200 elements).
+
+\begin{itemize}
+    \item \textbf{Storage:} Data is held in $\texttt{self.data}$, a standard Python list pre-allocated with $\texttt{None}$.
+    \item \textbf{Size Management:} $\texttt{self.size}$ tracks the actual element count and insertion point.
+    \item \textbf{Adding Elements:} New values are placed at $\texttt{data[self.size]}$. Boundary checks prevent exceeding $\texttt{max\_size}$.
+    \item \textbf{Printing:} $\texttt{print\_list}$ loops up to $\texttt{self.size}$ to display valid integers.
+\end{itemize}
+
+\section{Binary Search Tree}
+
+The \textbf{BST} ($\texttt{BinarySearchTree}$ class) stores input integers hierarchically. 
+
+[Image of Binary Search Tree showing nodes and links]
+
+
+\begin{itemize}
+    \item \textbf{Node Structure:} Each $\texttt{TreeNode}$ holds a $\texttt{value}$ and $\texttt{left}/\texttt{right}$ pointers.
+    \item \textbf{Insert Operation ($\texttt{insert}$):} Handled recursively. Values $\le$ the current node go left; values $>$ go right. Duplicates are placed on the left.
+    \item \textbf{Inorder Traversal ($\texttt{inorder\_traversal}$):} Visits nodes Left $\rightarrow$ Root $\rightarrow$ Right. This process automatically prints all elements in sorted order due to the tree's inherent structure.
+\end{itemize}
+
+\section{Sorting and Searching Algorithms}
+
+\subsection{Sorting: Selection Sort}
+
+The \textbf{Selection Sort} algorithm physically sorts the array. It works by repeatedly finding the minimum element in the unsorted part and swapping it into the correct position. Time complexity is $O(N^2)$.
+
+\subsection{Searching: Linear Search}
+
+The $\texttt{linear\_search}$ function performs a \textbf{Linear Search}. It checks every element sequentially until the target value is found (returns index) or the list ends (returns $-1$). The search is performed on the sorted array.
+
+\section{Testing}
+
+The output confirms correct sequence for both ordering methods.
+
+\textbf{Example Input:}
+\begin{verbatim}
+6
+7 3 9 1 3 5
+3
+\end{verbatim}
+
+\textbf{Program Output:}
+\begin{verbatim}
+Unsorted list:
+7 3 9 1 3 5 
+
+Sorted list (selection sort):
+1 3 3 5 7 9 
+
+BST inorder traversal:
+1 3 3 5 7 9 
+
+Enter value X to search: 3
+Linear search for X = 3:
+Found at index 1 (0-based indexing)
+\end{verbatim}
+
+\section{Reflection}
+Which method actually performs the sorting, and what is the difference between sorting the array and printing the BST inorder?
+
+The method that actually performs the sorting is the \textbf{\texttt{selection\_sort}} function. It modifies the physical location of data elements within the array.
+
+The difference is that the \textbf{BST Inorder Traversal} is not a sorting operation. The sorted output is a consequence of the BST's design, as insertion rules enforce order. Traversal is merely a read operation retrieving data in the pre-designed sequence.
+
+\section{Conclusion}
+
+The project successfully demonstrated the manual implementation of fundamental data structures and algorithms, fulfilling all constraints. The work confirmed a practical understanding of array-based list management and how the inherent structure of a Binary Search Tree provides an ordered view of data.
+
+\end{document}
